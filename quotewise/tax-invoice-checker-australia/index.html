@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is my tax invoice valid? Free Australian tax invoice checker</title>
+<meta name="description" content="Check an Australian tax invoice against the ATO&#x27;s list: the words &quot;tax invoice&quot;, ABN, date, description, GST, and the buyer&#x27;s identity on sales of $1,000 or more.">
+<link rel="canonical" href="https://wiseapps-dev.github.io/quotewise/tax-invoice-checker-australia/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/quotewise/static/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/quotewise/">Quotewise</a><nav><a href="/quotewise/">Home</a><a href="/quotewise/tax-invoice-checker-australia/" aria-current="page">AU tax invoice checker</a><a href="/quotewise/nz-taxable-supply-information-checker/">NZ supply info checker</a><a href="/quotewise/gst-calculator/">GST calculator</a></nav></header>
+<main>
+<h1>Is my tax invoice valid? (Australia)</h1>
+<p class="lead">Tick what your invoice shows. The checker uses the ATO’s list for tax invoices and runs in your browser; nothing is sent anywhere.</p>
+<p class="notice"><b>General information, not tax advice.</b> This tool is based on the ATO pages linked below. Check them, or ask your accountant, for your own situation.</p>
+<form class="tool" id="auCheck" novalidate>
+  <label class="check"><input type="checkbox" name="registered" checked> I’m registered for GST</label>
+  <label>Total price including GST (A$) <input name="total" inputmode="decimal" value="450"></label>
+  <label>Your ABN <input name="abn" inputmode="numeric" placeholder="51 824 753 556"></label>
+  <fieldset><legend>The invoice shows…</legend>
+    <label class="check"><input type="checkbox" name="title"> that it is a tax invoice (the words “Tax invoice”)</label>
+    <label class="check"><input type="checkbox" name="seller"> my business name</label>
+    <label class="check"><input type="checkbox" name="date"> the date it was issued</label>
+    <label class="check"><input type="checkbox" name="desc"> a description of what was sold, with quantity and price</label>
+    <label class="check"><input type="checkbox" name="gst"> the GST amount, or “Total price includes GST”</label>
+    <label class="check"><input type="checkbox" name="taxable"> which items are taxable (if some are GST-free)</label>
+    <label class="check"><input type="checkbox" name="buyer"> the buyer’s name or ABN</label>
+  </fieldset>
+</form>
+<div class="result" id="auResult" role="status" aria-live="polite"></div>
+<h2>The ATO’s rules in short</h2>
+<ul>
+  <li>Under $1,000: it must be clear the document is a tax invoice, and show the seller’s identity and ABN, the date, a brief description with quantity and price, the GST (or “Total price includes GST” where GST is exactly 1/11 of the total), and how much of each sale is taxable.</li>
+  <li>$1,000 or more: also the buyer’s identity or ABN.</li>
+  <li>If a customer asks, you must give a tax invoice within 28 days, unless the sale is $82.50 (including GST) or less.</li>
+  <li>Not registered for GST? Don’t use the words “tax invoice”; issue a standard invoice with no GST.</li>
+</ul>
+<p class="fine">Sources: <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include">ATO: what your tax invoice needs to include</a>, <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/when-and-how-to-issue-tax-invoices">ATO: when and how to issue tax invoices</a>, <a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/setting-up-and-managing-records/setting-up-your-business-invoices">ATO: setting up your business invoices</a>, <a href="https://abr.business.gov.au/Help/AbnFormat">ABR: ABN format</a>. General information, not tax advice.</p>
+<p><a class="btn" href="/quotewise/#notify">Notify me when Quotewise launches</a></p>
+
+</main>
+<footer>
+<p>Formats invoices to published ATO/IRD/CRA rules. Not tax advice.</p>
+<p><a href="/quotewise/privacy/">Privacy</a> · <a href="/quotewise/support/">Support</a> · <a href="mailto:wiseapps.help+quotewise@gmail.com">wiseapps.help+quotewise@gmail.com</a></p>
+<p>More from Wise Apps: <a href="https://wiseapps-dev.github.io/gapwise/">Gapwise</a> · <a href="https://wiseapps-dev.github.io/benchwise/">Benchwise</a> · <a href="https://wiseapps-dev.github.io/scenewise/">Scenewise</a> · <a href="https://wiseapps-dev.github.io/ropewise/">Ropewise</a> · <a href="https://wiseapps-dev.github.io/closetwise/">Closetwise</a> · <a href="https://wiseapps-dev.github.io/pencilwise/">Pencilwise</a> · <a href="https://wiseapps-dev.github.io/stellarwise/">Stellarwise</a> · <a href="https://wiseapps-dev.github.io/">All apps</a></p>
+</footer>
+<script src="/quotewise/static/rules-data.js"></script>
+<script src="/quotewise/static/invoice.js"></script>
+<script src="/quotewise/static/site.js"></script>
+</body>
+</html>

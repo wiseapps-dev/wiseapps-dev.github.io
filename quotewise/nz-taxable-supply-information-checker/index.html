@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ taxable supply information checker (GST invoices)</title>
+<meta name="description" content="What a New Zealand GST invoice needs at $200 or less, over $200, and over $1,000, under IRD&#x27;s taxable supply information rules.">
+<link rel="canonical" href="https://wiseapps-dev.github.io/quotewise/nz-taxable-supply-information-checker/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/quotewise/static/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/quotewise/">Quotewise</a><nav><a href="/quotewise/">Home</a><a href="/quotewise/tax-invoice-checker-australia/">AU tax invoice checker</a><a href="/quotewise/nz-taxable-supply-information-checker/" aria-current="page">NZ supply info checker</a><a href="/quotewise/gst-calculator/">GST calculator</a></nav></header>
+<main>
+<h1>What does my NZ invoice need to show?</h1>
+<p class="lead">Enter the GST-inclusive amount. The checker shows the taxable supply information IRD asks for at that value. It runs in your browser; nothing is sent anywhere.</p>
+<p class="notice"><b>General information, not tax advice.</b> This tool is based on the IRD pages linked below. Check them, or ask your accountant, for your own situation.</p>
+<form class="tool" id="nzCheck" novalidate>
+  <label>Amount including GST (NZ$) <input name="total" inputmode="decimal" value="1200"></label>
+  <label class="check"><input type="checkbox" name="buyerReg" checked> The buyer is GST registered</label>
+</form>
+<div class="result" id="nzResult" role="status" aria-live="polite"></div>
+<h2>The three tiers</h2>
+<ul>
+  <li><b>$200 or less:</b> your name or trade name, the date, a description, and the amount paid.</li>
+  <li><b>More than $200, up to $1,000:</b> also your GST number, and either the GST-exclusive amount, the GST and the GST-inclusive amount, or the GST-inclusive amount with a statement that GST is included.</li>
+  <li><b>More than $1,000:</b> also, if the buyer is GST registered, their name and at least one of: address, phone number, email, trading name, NZBN, or website.</li>
+  <li>For supplies over $200, give it to a GST-registered buyer within 28 days of a request.</li>
+</ul>
+<p class="fine">Source: <a href="https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work">IRD: how taxable supply information works</a> (rules from 1 April 2023). General information, not tax advice.</p>
+<p><a class="btn" href="/quotewise/#notify">Notify me when Quotewise launches</a></p>
+
+</main>
+<footer>
+<p>Formats invoices to published ATO/IRD/CRA rules. Not tax advice.</p>
+<p><a href="/quotewise/privacy/">Privacy</a> · <a href="/quotewise/support/">Support</a> · <a href="mailto:wiseapps.help+quotewise@gmail.com">wiseapps.help+quotewise@gmail.com</a></p>
+<p>More from Wise Apps: <a href="https://wiseapps-dev.github.io/gapwise/">Gapwise</a> · <a href="https://wiseapps-dev.github.io/benchwise/">Benchwise</a> · <a href="https://wiseapps-dev.github.io/scenewise/">Scenewise</a> · <a href="https://wiseapps-dev.github.io/ropewise/">Ropewise</a> · <a href="https://wiseapps-dev.github.io/closetwise/">Closetwise</a> · <a href="https://wiseapps-dev.github.io/pencilwise/">Pencilwise</a> · <a href="https://wiseapps-dev.github.io/stellarwise/">Stellarwise</a> · <a href="https://wiseapps-dev.github.io/">All apps</a></p>
+</footer>
+<script src="/quotewise/static/rules-data.js"></script>
+<script src="/quotewise/static/invoice.js"></script>
+<script src="/quotewise/static/site.js"></script>
+</body>
+</html>
