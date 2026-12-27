@@ -1,0 +1,16 @@
+@font-face{font-family:Head;src:url(head.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Body;src:url(body.woff2) format('woff2');font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#1b1230;color:#f3ecff;font:400 18px/1.6 Body,system-ui,sans-serif}
+main,header,footer{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;text-align:center}header img{width:min(300px,72vw);height:auto}
+h1{font:400 34px/1.15 Head,Georgia,serif;color:#ffd88a;margin:22px 0 6px}
+h2{font:400 22px/1.25 Head,Georgia,serif;margin:34px 0 8px}
+p{margin:0 0 14px}.fine{color:#bfb2dc;font-size:16px}
+ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:10px}
+a{color:#ffd88a;text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:2px solid #ffd88a;outline-offset:3px;border-radius:6px}
+details{border-bottom:1px solid #45336e}summary{cursor:pointer;padding:15px 0;font-weight:600}
+details p{color:#ddd2f3}
+a[href^="mailto"]{font-size:16px;white-space:nowrap}
+footer{margin-top:44px;padding-top:18px;padding-bottom:44px;border-top:1px solid #45336e;color:#bfb2dc;font-size:16px}
