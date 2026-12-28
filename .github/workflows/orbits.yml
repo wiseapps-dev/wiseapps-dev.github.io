@@ -1,0 +1,18 @@
+name: Orbits
+on:
+  schedule: [{ cron: '37 4 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: orbits }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/orbits.py
+      - run: |
+          git add stellarwise/orbits.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=wiseapps-dev -c user.email=359752444+wiseapps-dev@users.noreply.github.com commit -qm "Orbits refreshed"
+          git pull -q --rebase && git push -q
