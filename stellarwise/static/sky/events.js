@@ -104,12 +104,23 @@
     const moon = Sky.body('moon', best.date, loc, best.F);
     return { dark: true, best: best.date, radiantAlt: best.alt, moonUp: moon.alt > 0, moonIllum: moon.illum };
   }
+  // The IMO longitudes are for the equinox of J2000; the Sun's longitude searched for is that of the date, which
+  // has moved on by precession (50.3" a year). Without this the 2027 peaks would be about 9 hours early.
+  const PRECESSION = 0.0139697; // degrees a year
+  const J2000 = Date.UTC(2000, 0, 1, 12);
+  function sunAt(lonJ2000, start) {
+    const p = A.SearchSunLongitude(lonJ2000, t(start), 400);
+    if (!p) return null;
+    const moved = PRECESSION * (p.date - J2000) / (365.25 * DAY);
+    return A.SearchSunLongitude((lonJ2000 + moved + 360) % 360, t(new Date(p.date.getTime() - 5 * DAY)), 20);
+  }
+
   function meteorShowers(from, to, loc) {
     const out = [];
     for (const [id, lon, zhr, ra, dec, before, after] of SHOWERS) {
       let start = new Date(from.getTime() - 40 * DAY);
       for (;;) {
-        const p = A.SearchSunLongitude(lon, t(start), 400);
+        const p = sunAt(lon, start);
         if (!p || p.date > new Date(to.getTime() + after * DAY)) break;
         const peak = p.date;
         if (peak >= new Date(from.getTime() - after * DAY)) {

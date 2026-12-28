@@ -162,6 +162,33 @@
   }
   $$('[data-tool=fullmoons]').forEach(initFullMoons);
 
+  /* ---------------- visible space station passes (orbits.json is refreshed every day) ---------------- */
+  function initStation(el) {
+    var out = $('[data-next]', el), box = $('[data-table]', el), body = $('tbody', el), P = window.Passes, feed = null;
+    var NM = { iss: 'International Space Station', tiangong: 'Tiangong' }, BR = { brilliant: 'Very bright', bright: 'Bright', faint: 'Faint' };
+    var spot = function (x) { return esc(fTime(x.t)) + ' <small>' + esc(dir(x.az)) + ', ' + Math.round(x.alt) + '°</small>'; };
+    function render() {
+      if (!feed) return;
+      var now = new Date(), list = P.compute(feed, place, new Date(now - 5 * 60e3), P.DAYS).filter(function (p) { return p.end.t > now; });
+      box.hidden = !list.length;
+      if (!list.length) {
+        out.innerHTML = '<p class="phase">No visible passes from ' + esc(place.name) + ' in the next ' + P.DAYS + ' days</p><p>Passes come in runs. Look again in a week or so.</p>';
+        return;
+      }
+      var good = list.filter(function (p) { return p.sat === 'iss' && p.max.alt >= 25; })[0] || list[0];
+      out.innerHTML = '<p class="phase">Next good pass: ' + esc(fDay(good.start.t)) + ', ' + esc(fTime(good.start.t)) + '</p><p>' + (good.sat === 'iss' ? 'The International Space Station' : 'The Tiangong station') + ' appears in the ' + esc(dir(good.start.az)) + ', climbs to ' + Math.round(good.max.alt) + '° in the ' + esc(dir(good.max.az)) + ' and is last seen in the ' + esc(dir(good.end.az)) + ' at ' + esc(fTime(good.end.t)) + '.</p>';
+      body.innerHTML = list.map(function (p) {
+        return '<tr><th scope="row">' + esc(fDay(p.start.t)) + '<small> ' + esc(NM[p.sat]) + '</small></th><td data-label="Appears">' + spot(p.start) + '</td><td data-label="Highest">' + spot(p.max) + '</td><td data-label="Last seen">' + spot(p.end) + '</td><td data-label="Brightness">' + BR[P.brightness(p.mag)] + '</td></tr>';
+      }).join('');
+      $$('[data-tz-note]', el).forEach(function (p) { p.textContent = 'Times for ' + place.name + ' (' + place.tz.replace(/_/g, ' ') + ')'; });
+    }
+    listeners.push(render);
+    fetch(el.getAttribute('data-feed') || '../orbits.json').then(function (r) { return r.json(); }).then(function (f) { feed = f; render(); if (!P.usable(P.parse(f), Date.now()).length) throw 0; })
+      .catch(function () { out.innerHTML = '<p>The orbit data couldn’t be loaded just now. Please try again in a few minutes.</p>'; });
+  }
+
+  $$('[data-tool=station]').forEach(initStation);
+
   if (!Sky || !R) return;
 
   /* ---------------- the sky chart ---------------- */
