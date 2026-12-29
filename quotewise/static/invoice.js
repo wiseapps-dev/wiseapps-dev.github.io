@@ -181,7 +181,7 @@
         rows.push({ key: 'pdf.taxIncluded', vars: { tax: taxName, rate: rate(J.taxLines[0].rate) }, cents: J.tax });
       } else {
         rows.push({ key: 'pdf.subtotalEx', vars: { tax: taxName }, cents: J.net });
-        for (const x of J.taxLines) rows.push({ label: `${x.label} ${rate(x.rate)}%`, cents: x.amount });
+        for (const x of J.taxLines) rows.push({ label: `${x.label} ${rate(x.rate)}%`, tax: x.label, rate: rate(x.rate), cents: x.amount });
         rows.push({ key: 'pdf.total', vars: { currency }, cents: J.total, strong: last });
       }
     } else {
@@ -299,11 +299,51 @@
 
   /* ---------------- numbering and dates ---------------- */
   const PREFIX = { quote: 'Q-', invoice: 'INV-' };
-  // counters only ever go up, so a number is never reused, even after a delete
+  // counters only ever go up, so a number is never reused, even after a delete. counters.style[type]
+  // ({ prefix, width }) is there once someone has typed a number of their own, like "2026-105".
+  const styleOf = (counters, type) => (counters.style && counters.style[type]) || { prefix: PREFIX[type], width: 4 };
+  const written = (counters, type, n) => { const s = styleOf(counters, type); return s.prefix + String(n).padStart(s.width, '0'); };
+  const peekNumber = (counters, type) => written(counters, type, (Number(counters[type]) || 0) + 1);
   function nextNumber(counters, type) {
-    const n = (Number(counters[type]) || 0) + 1;
-    counters[type] = n;
-    return PREFIX[type] + String(n).padStart(4, '0');
+    counters[type] = (Number(counters[type]) || 0) + 1;
+    return written(counters, type, counters[type]);
+  }
+  // "2026-105" -> { prefix: '2026-', n: 105, width: 3 }; null when it doesn't end in a number
+  function splitNumber(s) {
+    const m = /^(.*?)(\d{1,9})$/.exec(String(s == null ? '' : s).trim());
+    return m ? { prefix: m[1], n: Number(m[2]), width: m[2].length } : null;
+  }
+  // The next one is to be `text`. False when it doesn't end in a number.
+  function setNext(counters, type, text) {
+    const x = splitNumber(text);
+    if (!x) return false;
+    counters.style = Object.assign({}, counters.style, { [type]: { prefix: x.prefix, width: x.width } });
+    counters[type] = x.n - 1;
+    return true;
+  }
+  /*
+   * Change one document's number. 'empty', 'taken' (another of the same type has it) or 'ok'. When it ends
+   * in a number, later ones carry on from the highest with that beginning. Links to it follow.
+   */
+  function renumber(doc, text, docs, counters) {
+    const v = String(text == null ? '' : text).trim().slice(0, 24);
+    if (!v) return 'empty';
+    if (v === doc.number) return 'ok';
+    if (docs.some((x) => x !== doc && x.type === doc.type && String(x.number).toLowerCase() === v.toLowerCase())) return 'taken';
+    const old = doc.number;
+    doc.number = v;
+    for (const x of docs) {
+      if (doc.type === 'quote' && x.fromQuote === old && (x.quoteId === doc.id || doc.invoiceId === x.id || doc.depositInvoiceId === x.id)) x.fromQuote = v;
+      if (doc.type === 'invoice') for (const r of x.deposits || []) if (r.id === doc.id) r.number = v;
+    }
+    const x = splitNumber(v);
+    if (x) {
+      const top = docs.filter((y) => y.type === doc.type).map((y) => splitNumber(y.number)).filter((y) => y && y.prefix === x.prefix).reduce((a, y) => Math.max(a, y.n), x.n);
+      const same = styleOf(counters, doc.type).prefix === x.prefix;
+      counters.style = Object.assign({}, counters.style, { [doc.type]: { prefix: x.prefix, width: x.width } });
+      counters[doc.type] = same ? Math.max(Number(counters[doc.type]) || 0, top) : top;
+    }
+    return 'ok';
   }
 
   function addDays(iso, days) {
@@ -341,6 +381,8 @@
     const disc = normalisePart(quote.discount);
     if (disc) inv.discount = disc;
     inv.notes = quote.notes || '';
+    if (quote.lang) inv.lang = quote.lang;
+    if (quote.photos && quote.photos.length) inv.photos = quote.photos.slice();
     inv.fromQuote = quote.number;
     quote.invoiceId = inv.id;
     quote.status = 'accepted';
@@ -362,6 +404,7 @@
     if (!(amount > 0)) return null;
     const inv = newDoc('invoice', profile, counters, now, id);
     inv.kind = 'deposit';
+    if (quote.lang) inv.lang = quote.lang;
     inv.client = JSON.parse(JSON.stringify(quote.client || {}));
     if (quote.clientId) inv.clientId = quote.clientId;
     inv.fromQuote = quote.number;
@@ -408,5 +451,5 @@
     return { id: d.id, number: d.number, amount: t.total, tax: t.tax, taxLines: t.taxLines.map((x) => ({ key: x.key, label: x.label, amount: x.amount })), paidAt: d.paidAt || null };
   }
 
-  return { totals, summary, check, ready, abnValid, irdValid, bnValid, nextNumber, addDays, today, newDoc, quoteToInvoice, depositInvoice, finalInvoice, depositRef, normalisePart, partCents, cents, usesGst };
+  return { totals, summary, check, ready, abnValid, irdValid, bnValid, nextNumber, peekNumber, splitNumber, setNext, renumber, addDays, today, newDoc, quoteToInvoice, depositInvoice, finalInvoice, depositRef, normalisePart, partCents, cents, usesGst };
 });
