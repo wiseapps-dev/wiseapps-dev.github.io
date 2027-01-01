@@ -487,7 +487,10 @@
       ctx.fillText(Math.abs(place.lat).toFixed(2) + '° ' + (place.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(place.lon).toFixed(2) + '° ' + (place.lon >= 0 ? 'E' : 'W'), W / 2, 2600 * k, W - 200 * k);
       ctx.font = '400 ' + Math.round(40 * k) + 'px ' + FONT;
       ctx.fillText('Hold the map above your head with the top towards north.', W / 2, 2700 * k, W - 240 * k);
-      ctx.fillText('Made with Stellarwise. Positions: Astronomy Engine. Stars: Yale Bright Star Catalogue.', W / 2, 3080 * k, W - 240 * k);
+      ctx.fillText('Positions: Astronomy Engine. Stars: Yale Bright Star Catalogue.', W / 2, 3100 * k, W - 240 * k);
+      ctx.fillStyle = ink;
+      ctx.font = '600 ' + Math.round(66 * k) + 'px ' + FONT;
+      ctx.fillText('Made with Stellarwise, free on the App Store', W / 2, 2920 * k, W - 240 * k);
       cv.setAttribute('aria-label', 'Star map of the sky over ' + place.name + ', ' + fDayY(t) + ', ' + fTime(t));
       var mine = ++pending;
       if (cv.toBlob) cv.toBlob(function (b) {
